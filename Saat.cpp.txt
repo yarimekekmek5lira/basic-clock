@@ -1,0 +1,67 @@
+#include <iostream>
+using namespace std;
+class Saat{
+    private:
+    int saat, dakika, saniye;
+    public:
+    void setSaat(int s){
+        if((s < 0)||(s > 23)){
+            cout << "gecersiz saat " << endl;
+        }
+        else{
+            saat = s;
+        }
+    }
+    void setDakika(int d){
+        if((d < 0)||(d > 59)){
+            cout << "geçersiz dk" << endl;
+        }
+        else{
+            dakika = d;
+        }
+    }
+    void setSaniye(int san){
+        if((san < 0)||(san > 59)){
+            cout << "gecersiz saniye"<< endl;
+        }
+        else{
+            saniye = san;
+        }
+    }
+    int getSaat(){
+        return saat;
+    }
+    int getDakika(){
+        return dakika;
+    }
+    int getSaniye(){
+        return saniye;
+    }
+    Saat(){
+        saat = 0;
+        dakika = 0;
+        saniye = 0;
+    }
+    Saat(int s, int d){
+        saat = s;
+        dakika = d;
+        saniye = 0;
+    }
+    Saat(int s, int d, int san){
+        saat = s;
+        dakika = d;
+        saniye = san;
+    }
+    void yazdir(){
+        cout << getSaat() << ":" << getDakika() << ":" << getSaniye() << endl;
+    }
+};
+int main() {
+    Saat s1;//parametresiz
+    s1.yazdir();
+    Saat s2(23,59);//saat +dk
+    s2.yazdir();
+    Saat s3(12,43,13);//saat +dk+san
+    s3.yazdir();
+    return 0;
+}
